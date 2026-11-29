@@ -9,11 +9,24 @@ public class Main {
         int backlogs = scanner.nextInt();
         int graduationYear = scanner.nextInt();
 
+        int skillCount = scanner.nextInt();
+        String[] skills = new String[skillCount];
+
+        for (int i = 0; i < skillCount; i++) {
+            skills[i] = scanner.next();
+        }
+
+        String[] requiredSkills = {
+         "Java",
+         "SQL"
+        };
+
         Candidate candidate = new Candidate(
             name,
             percentage,
             backlogs,
-            graduationYear
+            graduationYear,
+            skills
         );
 
         Job job = new Job(
@@ -21,7 +34,8 @@ public class Main {
             "Java Developer",
             65.0,
             0,
-            2026
+            2026,
+            requiredSkills
         );
 
         EligibilityChecker checker = new EligibilityChecker();
